@@ -267,3 +267,8 @@ You do not need to remove the existing configuration. A previously stored single
 Integration version: **1.5.1**
 
 For HACS, create a GitHub release/tag **`1.5.1`** after uploading the files.
+
+
+## Removing the integration
+
+In Settings → Devices & services, select EV and Battery Charger and delete the entry from its menu. Remove dependent automations or update their references before uninstalling the custom component in HACS. Restart Home Assistant after uninstalling.

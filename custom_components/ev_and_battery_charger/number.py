@@ -118,7 +118,7 @@ class EVAndBatteryChargerTargetSocNumber(NumberEntity, RestoreEntity):
 
     def _async_runtime_target_soc_changed(self) -> None:
         """Synchronize the number entity with an automatic runtime SOC change."""
-        entry_data = self.hass.data.get(DOMAIN, {}).get(self.entry.entry_id, {})
+        entry_data = self.entry.runtime_data
         if not isinstance(entry_data, dict) or "target_soc" not in entry_data:
             return
         try:
@@ -136,7 +136,7 @@ class EVAndBatteryChargerTargetSocNumber(NumberEntity, RestoreEntity):
         target_soc = max(0.0, min(100.0, float(value)))
         self._attr_native_value = target_soc
 
-        entry_data = self.hass.data.setdefault(DOMAIN, {}).setdefault(self.entry.entry_id, {})
+        entry_data = self.entry.runtime_data
         if isinstance(entry_data, dict):
             entry_data["target_soc"] = target_soc
 

@@ -1,6 +1,8 @@
 """Sensor platform for EV and Battery Charger."""
 from __future__ import annotations
 
+import math
+
 from dataclasses import dataclass
 from datetime import date, datetime, time, timedelta
 from math import ceil
@@ -248,14 +250,15 @@ class EVAndBatteryChargerCalculator:
         if state is None or state.state in INVALID_STATES:
             return None
         try:
-            return float(state.state)
+            value = float(state.state)
+            return value if math.isfinite(value) else None
         except (TypeError, ValueError):
             return None
 
     def _get_target_soc(self) -> float | None:
         """Return the configured target SOC."""
 
-        entry_data = self.hass.data.get(DOMAIN, {}).get(self.entry.entry_id, {})
+        entry_data = self.entry.runtime_data
         if isinstance(entry_data, dict) and "target_soc" in entry_data:
             try:
                 return float(entry_data["target_soc"])
@@ -278,9 +281,7 @@ class EVAndBatteryChargerCalculator:
     def _set_runtime_target_soc(self, target_soc: float) -> None:
         """Update the shared target SOC and notify sensors/number entities."""
 
-        entry_data = self.hass.data.setdefault(DOMAIN, {}).setdefault(
-            self.entry.entry_id, {}
-        )
+        entry_data = self.entry.runtime_data
         if not isinstance(entry_data, dict):
             return
 
@@ -326,9 +327,7 @@ class EVAndBatteryChargerCalculator:
     ) -> None:
         """Apply the automatic calendar target SOC."""
 
-        entry_data = self.hass.data.setdefault(DOMAIN, {}).setdefault(
-            self.entry.entry_id, {}
-        )
+        entry_data = self.entry.runtime_data
         if not isinstance(entry_data, dict):
             return
 
@@ -370,9 +369,7 @@ class EVAndBatteryChargerCalculator:
         if event_signature is None:
             return
 
-        entry_data = self.hass.data.setdefault(DOMAIN, {}).setdefault(
-            self.entry.entry_id, {}
-        )
+        entry_data = self.entry.runtime_data
         if not isinstance(entry_data, dict):
             return
 

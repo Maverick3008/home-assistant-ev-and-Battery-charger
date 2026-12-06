@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.2
+
+- Preserve explicit zero values for target charge and extra charging time. Reject non-finite input and share runtime targets through the config entry.
+
 ## 1.5.1
 - Added a simple **03:00 calendar fallback** for stale or incorrect vehicle SOC values.
 - From 03:00 onward, when a future calendar event still exists later on the same day and the normal charging plan reports `not_needed`, the integration now exposes `charging_window` regardless of SOC.

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from typing import Any
+import math
 
 import voluptuous as vol
 
@@ -175,8 +176,9 @@ def _build_schema(defaults: dict[str, Any] | None = None) -> vol.Schema:
 def _as_float(user_input: dict[str, Any], key: str) -> float | None:
     """Return a float from user input, or None if conversion fails."""
     try:
-        return float(user_input.get(key))
-    except (TypeError, ValueError):
+        value = float(user_input.get(key))
+        return value if math.isfinite(value) else None
+    except (TypeError, ValueError, OverflowError):
         return None
 
 
@@ -184,7 +186,7 @@ def _as_int(user_input: dict[str, Any], key: str) -> int | None:
     """Return an int from user input, or None if conversion fails."""
     try:
         return int(float(user_input.get(key)))
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):
         return None
 
 
@@ -199,7 +201,7 @@ def _validate_time(value: Any) -> bool:
         hour, minute = parts[0], parts[1]
         second = parts[2] if len(parts) == 3 else 0
         return 0 <= hour <= 23 and 0 <= minute <= 59 and 0 <= second <= 59
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):
         return False
 
 
@@ -246,7 +248,7 @@ def _validate_input(user_input: dict[str, Any]) -> dict[str, str]:
     target_soc_key = _target_soc_field(user_input)
     try:
         target_soc = float(_target_soc_value(user_input))
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):
         target_soc = None
     if target_soc is None:
         errors[target_soc_key] = "invalid_number"
@@ -307,7 +309,7 @@ def _validate_input(user_input: dict[str, Any]) -> dict[str, str]:
         full_charge_extra_minutes = int(
             float(_full_charge_extra_minutes_value(user_input))
         )
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):
         full_charge_extra_minutes = None
     if full_charge_extra_minutes is None:
         errors[full_charge_extra_minutes_key] = "invalid_number"
@@ -337,7 +339,7 @@ def _normalize_input(user_input: dict[str, Any]) -> dict[str, Any]:
     normalized[CONF_NAME] = str(normalized.get(CONF_NAME, "")).strip()
     normalized[CONF_SOC_SENSOR] = str(normalized.get(CONF_SOC_SENSOR, "")).strip()
     normalized[CONF_TARGET_SOC] = float(
-        _target_soc_value(normalized) or DEFAULT_TARGET_SOC
+        _target_soc_value(normalized)
     )
     normalized.pop(FLOW_TARGET_SOC, None)
     normalized[CONF_TARGET_TIME] = _normalize_time(
@@ -356,7 +358,6 @@ def _normalize_input(user_input: dict[str, Any]) -> dict[str, Any]:
     normalized[CONF_FULL_CHARGE_EXTRA_MINUTES] = int(
         float(
             _full_charge_extra_minutes_value(normalized)
-            or DEFAULT_FULL_CHARGE_EXTRA_MINUTES
         )
     )
     normalized.pop(FLOW_FULL_CHARGE_EXTRA_MINUTES, None)
