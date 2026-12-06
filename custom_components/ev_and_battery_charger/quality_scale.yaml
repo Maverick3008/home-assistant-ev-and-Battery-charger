@@ -2,7 +2,7 @@
 rules:
   action-setup: {status: exempt, comment: No custom actions}
   appropriate-polling: done
-  brands: done
+  brands: {status: todo, comment: Primary icon and logo exceed standard dimensions}
   common-modules: done
   config-flow: done
   config-flow-test-coverage: done
