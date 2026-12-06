@@ -45,6 +45,12 @@ def _calendar_entities(value: Any) -> list[str]:
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     """Set up EV and Battery Charger from a config entry."""
+    from homeassistant.exceptions import ConfigEntryNotReady
+    from .const import CONF_SOC_SENSOR
+
+    source = entry.options.get(CONF_SOC_SENSOR, entry.data.get(CONF_SOC_SENSOR))
+    if not source or hass.states.get(source) is None:
+        raise ConfigEntryNotReady(f"Waiting for charge level source {source}")
     configured_target_soc = entry.options.get(
         CONF_TARGET_SOC, entry.data.get(CONF_TARGET_SOC, DEFAULT_TARGET_SOC)
     )

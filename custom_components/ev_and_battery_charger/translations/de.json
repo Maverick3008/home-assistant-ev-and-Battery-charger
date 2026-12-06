@@ -85,7 +85,8 @@
       "invalid_calendar_entity": "Bitte wähle nur gültige calendar.* Entitäten aus oder lasse das Feld leer.",
       "invalid_number": "Bitte gib eine gültige Zahl ein.",
       "invalid_target_source_priority": "Bitte wähle eine gültige Ladeziel-Logik.",
-      "invalid_target_soc": "Der Ziel-Ladestand muss zwischen 0 und 100 % liegen."
+      "invalid_target_soc": "Der Ziel-Ladestand muss zwischen 0 und 100 % liegen.",
+      "missing_source": "Die gewählte Quelle existiert nicht. Bitte eine vorhandene Entität wählen."
     },
     "abort": {
       "already_configured": "Dieses Ladegerät ist bereits konfiguriert.",
@@ -142,7 +143,8 @@
       "invalid_calendar_entity": "Bitte wähle nur gültige calendar.* Entitäten aus oder lasse das Feld leer.",
       "invalid_number": "Bitte gib eine gültige Zahl ein.",
       "invalid_target_source_priority": "Bitte wähle eine gültige Ladeziel-Logik.",
-      "invalid_target_soc": "Der Ziel-Ladestand muss zwischen 0 und 100 % liegen."
+      "invalid_target_soc": "Der Ziel-Ladestand muss zwischen 0 und 100 % liegen.",
+      "missing_source": "Die gewählte Quelle existiert nicht. Bitte eine vorhandene Entität wählen."
     },
     "abort": {
       "unknown_entry": "Die bestehende Konfiguration wurde nicht gefunden."

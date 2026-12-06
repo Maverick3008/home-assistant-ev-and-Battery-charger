@@ -396,6 +396,8 @@ class EVAndBatteryChargerConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
 
         if user_input is not None:
             errors = _validate_input(user_input)
+            if not errors and self.hass.states.get(user_input[CONF_SOC_SENSOR].strip()) is None:
+                errors[CONF_SOC_SENSOR] = "missing_source"
             if not errors:
                 user_input = _normalize_input(user_input)
                 await self.async_set_unique_id(slugify(user_input[CONF_NAME]))
@@ -420,6 +422,8 @@ class EVAndBatteryChargerConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
 
         if user_input is not None:
             errors = _validate_input(user_input)
+            if not errors and self.hass.states.get(user_input[CONF_SOC_SENSOR].strip()) is None:
+                errors[CONF_SOC_SENSOR] = "missing_source"
             if not errors:
                 user_input = _normalize_input(user_input)
                 await self.async_set_unique_id(
@@ -468,6 +472,8 @@ class EVAndBatteryChargerOptionsFlow(_OPTIONS_FLOW_BASE):
 
         if user_input is not None:
             errors = _validate_input(user_input)
+            if not errors and self.hass.states.get(user_input[CONF_SOC_SENSOR].strip()) is None:
+                errors[CONF_SOC_SENSOR] = "missing_source"
             if not errors:
                 user_input = _normalize_input(user_input)
                 return self.async_create_entry(title="", data=user_input)

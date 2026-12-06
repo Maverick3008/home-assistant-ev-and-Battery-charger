@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.3
+
+- Validate the charge level source in setup, options and reconfiguration. Retry startup if missing. Supply standard and high-density branding.
+
 ## 1.5.2
 
 - Preserve explicit zero values for target charge and extra charging time. Reject non-finite input and share runtime targets through the config entry.

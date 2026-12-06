@@ -85,7 +85,8 @@
       "invalid_calendar_entity": "Please select only valid calendar.* entities or leave the field empty.",
       "invalid_number": "Please enter a valid number.",
       "invalid_target_source_priority": "Please choose a valid charging target logic.",
-      "invalid_target_soc": "The target state of charge must be between 0 and 100%."
+      "invalid_target_soc": "The target state of charge must be between 0 and 100%.",
+      "missing_source": "Source not found. Choose an existing entity."
     },
     "abort": {
       "already_configured": "This charger is already configured.",
@@ -142,7 +143,8 @@
       "invalid_calendar_entity": "Please select only valid calendar.* entities or leave the field empty.",
       "invalid_number": "Please enter a valid number.",
       "invalid_target_source_priority": "Please choose a valid charging target logic.",
-      "invalid_target_soc": "The target state of charge must be between 0 and 100%."
+      "invalid_target_soc": "The target state of charge must be between 0 and 100%.",
+      "missing_source": "Source not found. Choose an existing entity."
     },
     "abort": {
       "unknown_entry": "The existing configuration was not found."
